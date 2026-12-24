@@ -117,6 +117,7 @@ export function buildMitraPDF(mitraCard, date) {
       String(it.menu),
       formatRupiah(it.harga_mitra),
       String(it.stok),
+      String(it.jumlah_terjual),
       String(notSold),
       formatRupiah(it.harga_mitra * it.jumlah_terjual),
     ];
@@ -124,7 +125,7 @@ export function buildMitraPDF(mitraCard, date) {
 
   autoTable(doc, {
     startY: 40,
-    head: [["Produk", "Harga Produk", "Jumlah Stok", "Jumlah Tidak Terjual", "Total"]],
+    head: [["Produk", "Harga Produk", "Jumlah Stok", "Jumlah Terjual", "Jumlah Tidak Terjual", "Total"]],
     body: rows.length ? rows : [["-", "-", "-", "-", "-"]],
     styles: { fontSize: 10, halign: "left" },
     headStyles: { fillColor: [220, 38, 38], halign: "left", textColor: [255, 255, 255] },
