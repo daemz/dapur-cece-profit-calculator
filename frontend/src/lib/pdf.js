@@ -114,10 +114,11 @@ export function buildMitraPDF(mitraCard, date) {
     const notSold = Math.max((it.stok ?? 0) - (it.jumlah_terjual ?? 0), 0);
 
     return [
-    formatRupiah(it.harga_mitra),
-    String(it.jumlah_terjual),
-    String(notSold),
-    formatRupiah(it.harga_mitra * it.jumlah_terjual),
+      String(it.menu),
+      formatRupiah(it.harga_mitra),
+      String(it.jumlah_terjual),
+      String(notSold),
+      formatRupiah(it.harga_mitra * it.jumlah_terjual),
     ];
   });
 
